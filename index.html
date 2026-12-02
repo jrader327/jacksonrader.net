@@ -13,8 +13,7 @@
    PICTURE: the projects themselves, full-bleed on soft grey tiles; CAD loops play in place.
    COLOUR and TYPE: white and near-black, one BU red accent; Inter at small sizes, one giant footer.
    LAYOUT: five-column header strip, two-up case grid, case pages as label/body rows. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f10);--ink:light-dark(#111,#ededed);--mute:light-dark(#8a8a8a,#8d8d8d);--plate:light-dark(#f3f4f7,#1b1c1f);--line:light-dark(#e6e6e6,#2a2a2c);--red:#cc0000}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#111113;--ink:#ececee;--mute:#9a9aa3;--plate:#1c1d21;--line:#2a2b30;--red:#cc0000;--banner:#8c0b0f}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:60px}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.35 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -22,14 +21,18 @@ a{color:inherit;text-decoration:none}
 a:hover{color:var(--red)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .wrap{padding:0 max(2vw,16px)}
-header{position:sticky;top:0;z-index:5;background:var(--bg);display:grid;grid-template-columns:1.1fr 1fr 1fr 2fr auto;gap:20px;padding:14px max(2vw,16px) 18px}
+header{position:sticky;top:0;z-index:5;background:var(--banner);color:#fff;display:grid;grid-template-columns:1.1fr 1fr 1fr 2fr auto;gap:20px;align-items:center;padding:18px max(2vw,16px);box-shadow:0 1px 0 rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6)}
 header p{margin:0}
-header .mute{color:var(--mute)}
+header .mute{color:rgba(255,255,255,.72)}
+header a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+header a:focus-visible{outline-color:#fff}
 header .me{font-size:22px;font-weight:500;letter-spacing:-.01em;line-height:1.15}
 header .role{font-size:17px;line-height:1.3}
-nav{display:flex;gap:28px;justify-content:flex-end}
-nav a{color:var(--mute)}nav a.on{color:var(--ink)}
-.label{color:var(--mute);margin:28px 0 12px;display:flex;justify-content:space-between;gap:16px}
+nav{display:flex;gap:30px;justify-content:flex-end}
+nav a{color:rgba(255,255,255,.75);font-size:19px;font-weight:500;padding:4px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover{color:#fff;text-decoration:none;border-bottom-color:rgba(255,255,255,.5)}
+nav a.on{color:#fff;border-bottom-color:#fff}
+.label{color:var(--mute);margin:32px 0 14px;display:flex;justify-content:space-between;gap:16px}
 .label i{font-style:normal;display:inline-flex;align-items:center;gap:8px}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 12px}
@@ -49,7 +52,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;color:var(--mute
 .chead{display:grid;grid-template-columns:2fr 3fr;gap:20px;margin:28px 0 28px;align-items:end}
 .chead h1{font-weight:500;font-size:clamp(32px,4.6vw,56px);line-height:1.05;letter-spacing:-.03em;margin:0;text-wrap:balance}
 .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px}
-.head{width:100%;max-width:280px;aspect-ratio:1;object-fit:cover;display:block;background:var(--plate)}
+.head{width:100%;max-width:220px;aspect-ratio:1;object-fit:cover;display:block;background:var(--plate);border-radius:50%;border:4px solid var(--red);box-shadow:0 0 0 6px rgba(204,0,0,.15)}
 footer .links{display:flex;flex-wrap:wrap;gap:22px}
 .meta b{display:block;font-weight:400;color:var(--mute);margin-bottom:3px}
 .hero{background:var(--plate);margin-bottom:12px}
