@@ -112,7 +112,7 @@ td.bad{color:var(--red)}
     <h1>Adaptive Whack-a-Mole</h1>
     <div class="meta"><div><b>Year</b>Fall 2026</div><div><b>Team</b>4 engineers</div><div><b>Tools</b>Arduino, servo, laser cutting</div></div>
   </div>
-  <figure class="hero"><img src="media/wam-proto.jpg" alt="Working prototype from above"></figure>
+  <figure class="hero"><img src="media/wam-final.jpg" alt="Final Light Tag build: painted finger-joint housing, four lit arcade buttons on a rotating disk, LCD on the front"></figure>
   <div class="blk"><h2>The problem</h2><div class="body"><p>Most arcade games assume fast hands. We designed a whack-a-mole game for children with motor disabilities: big illuminated targets, forgiving timing at the start, and difficulty that grows with the player instead of against them.</p></div></div>
   <div class="row2">
     <figure><div class="plate"><img src="media/wam-top.png" alt="Top view drawing: 220 mm board, 190 mm moving disk, four 30 mm buttons"></div><figcaption>Top view: 220 mm board, Ø190 mm moving disk, four 30 mm arcade buttons</figcaption></figure>
@@ -122,22 +122,29 @@ td.bad{color:var(--red)}
     <p>A 30-second session lights one random target at a time. The player has 1,500 ms to hit it; the LCD tracks score and misses.</p>
     <p>Every four correct hits, the response window shortens and the servo starts moving the board, so the game adapts to each player's pace.</p>
   </div></div>
+  <figure class="hero"><img src="media/wam-codeflow.png" alt="Game state machine: Idle, Waiting, Mole Up, Hit, Miss, Game Over"></figure>
   <figure class="hero"><video src="media/wam-servo.mp4" poster="media/wam-servo.jpg" muted loop autoplay playsinline aria-label="Servo rotating the button disk on the whack-a-mole prototype"></video></figure>
+  <div class="row2">
+    <figure><div class="plate"><img src="media/wam-mechanism.jpg" alt="Underside of the button disk: servo bracket on standoffs driving the disk hub"></div><figcaption>Rotating mechanism: SG90 servo on a standoff bracket drives the button disk</figcaption></figure>
+    <figure><div class="plate fit"><img src="media/wam-servo-cad.jpg" alt="SolidWorks sketches of the servo mount plate, cross horn, and disk hub plates"></div><figcaption>Servo mount and hub plates, SolidWorks</figcaption></figure>
+  </div>
+  <figure class="hero"><img src="media/wam-schematic.jpg" alt="Circuit schematic: Arduino Uno, four buttons, four LEDs, SG90 servo, 16x2 I2C LCD"></figure>
   <div class="blk"><h2>Testing</h2><div class="body">
     <div class="stats">
-      <div class="stat"><b>90%</b><span>Hit registration: 27 of 30 presses, against a 70% target</span></div>
-      <div class="stat"><b>10 min</b><span>Continuous servo oscillation without failure</span></div>
-      <div class="stat"><b>10 min</b><span>LED endurance: 5 min steady, 5 min blinking</span></div>
+      <div class="stat"><b>100%</b><span>Hit registration with arcade buttons, 30 trials (up from 75% on the prototype)</span></div>
+      <div class="stat"><b>0</b><span>False presses across 10 games</span></div>
+      <div class="stat"><b>20 / 20</b><span>Full games with no reset or glitch; servo spin always finished before the next mole</span></div>
     </div>
   </div></div>
   <div class="row2">
-    <figure><div class="plate"><img src="media/wam-front.jpg" alt="Prototype front with LCD"></div><figcaption>Prototype housing with score display</figcaption></figure>
+    <figure><div class="plate"><img src="media/wam-proto.jpg" alt="Earlier prototype from above"></div><figcaption>Earlier prototype, before the arcade-button swap</figcaption></figure>
     <figure><div class="plate"><img src="media/wam-frontview.png" alt="Front view drawing with LCD location"></div><figcaption>Front view: button layout and LCD placement</figcaption></figure>
   </div>
   <div class="blk"><h2>What I'd change</h2><div class="body"><ul>
-    <li>Buttons took too much force to press within the time window, the opposite of what our users need. Next revision uses lighter-actuation, light-up buttons.</li>
-    <li>Secure the wiring and split the electronics across two circuits.</li>
-    <li>Verify disk clearance and USB power before building the final housing.</li>
+    <li>The prototype buttons took too much force to press in time, so the final build switched to light-up arcade buttons, taking hit registration from 75% to 100%.</li>
+    <li>Give the servo its own 5–6 V supply, or swap it for an actuator less prone to stalling.</li>
+    <li>Move from breadboard to soldered protoboard wiring for reliability.</li>
+    <li>Use linear actuators so the moles physically pop up, and add audio feedback for hits and misses.</li>
   </ul></div></div>
   <a class="next" href="#point-to-point"><div><span>Next case</span>Point-to-Point IR Communicator</div><div>→</div></a>
 </section>
